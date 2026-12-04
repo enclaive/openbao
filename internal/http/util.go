@@ -24,6 +24,8 @@ import (
 	"github.com/openbao/openbao/v2/internal/vault/quotas"
 )
 
+var additionalRoutes = func(mux *http.ServeMux, core *vault.Core) {}
+
 func isSnapshotRequest(req *http.Request) bool {
 	return req.URL.Path == "/v1/sys/storage/raft/snapshot" ||
 		req.URL.Path == "/v1/sys/storage/raft/snapshot-force"
